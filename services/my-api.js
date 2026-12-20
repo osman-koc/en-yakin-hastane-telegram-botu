@@ -12,7 +12,8 @@ async function appendUsageDataToGoogleSheets(logData) {
     const response = await fetch(url, {
         method: 'POST',
         headers: headers,
-        body: JSON.stringify({ logData })
+        body: JSON.stringify({ logData }),
+        signal: AbortSignal.timeout(8000)
     });
 
     if (!response.ok) {
